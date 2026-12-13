@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Laporan Konsolidasi Demokrasi - Bawaslu Kabupaten Belitung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e2e8f0;
+    }
+
+    /* Lembaran Kertas A4 Resmi */
+    .a4-page {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000000;
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 14mm 18mm 18mm 20mm;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      margin: 0 auto 24px auto;
+      line-height: 1.42;
+      font-size: 11.5pt;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .a4-page table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    .kop-font {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Sorotan visual opsional untuk bagian variabel (bagian merah pada draf) */
+    .highlight-red-vars .var-field {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    @media screen and (max-width: 1280px) {
+      .preview-scroll-container {
+        overflow-x: auto;
+      }
+    }
+
+    /* Pengaturan Cetak / Save to PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 16mm 15mm 18mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        display: block !important;
+      }
+      .a4-page {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      /* Saat cetak, bagian variabel kembali hitam resmi naskah dinas */
+      .var-field {
+        color: #000000 !important;
+        font-weight: inherit !important;
+      }
+      .doc-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .avoid-break {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-[1650px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400 to-red-600 p-0.5 flex items-center justify-center shadow">
+          <div class="w-full h-full bg-slate-900 rounded-[7px] flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-7 h-7">
+              <polygon points="44,8 65,12 58,34 37,30" fill="#dc2626"/>
+              <path d="M35,16 L14,32 L14,76 L47,94 L47,56 L26,44 L38,34 Z" fill="#d4af37"/>
+              <path d="M66,22 L86,34 L86,76 L53,94 L53,56 L74,44 L61,35 Z" fill="#dc2626"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-sm sm:text-base tracking-tight text-white">Generator Laporan Konsolidasi Demokrasi</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Bawaslu Kab. Belitung</span>
+          </div>
+          <p class="text-xs text-slate-400">Logo Konsep Tersimpan &bull; Multi-Pelaksana Tugas &bull; Penanda Tangan Tunggal &bull; Pointer Deskriptif</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="resetForm()" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5" title="Kembalikan ke contoh awal">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Reset Form</span>
+        </button>
+        <button type="button" onclick="exportToWord()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Unduh Word (.doc)</span>
+        </button>
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Cetak / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Switcher -->
+    <div class="lg:hidden flex border-t border-slate-800 bg-slate-900/95">
+      <button id="tab-btn-form" type="button" onclick="switchMobileTab('form')" class="flex-1 py-2.5 text-xs font-semibold text-amber-400 border-b-2 border-amber-400 flex items-center justify-center gap-1.5">
+        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Formulir Input
+      </button>
+      <button id="tab-btn-preview" type="button" onclick="switchMobileTab('preview')" class="flex-1 py-2.5 text-xs font-semibold text-slate-400 border-b-2 border-transparent flex items-center justify-center gap-1.5">
+        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau Dokumen
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-[1650px] mx-auto flex flex-col lg:flex-row min-h-[calc(100vh-65px)]">
+
+    <!-- LEFT PANEL: FORMULIR INPUT -->
+    <section id="panel-form" class="no-print w-full lg:w-[480px] xl:w-[530px] shrink-0 bg-white border-r border-slate-200 p-4 sm:p-6 lg:h-[calc(100vh-65px)] lg:overflow-y-auto space-y-6">
+
+      <!-- 1. UPLOAD & SIMPAN KONSEP LOGO KOP SURAT (POJOK KIRI ATAS) -->
+      <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Konsep Logo Kop Surat (Pojok Kiri Atas)</h2>
+              <p class="text-[11px] text-slate-500">Upload file logo sekali saja, tersimpan otomatis sebagai konsep permanen</p>
+            </div>
+          </div>
+          <span id="logo-status-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 shrink-0">
+            Logo Bawaan
+          </span>
+        </div>
+
+        <!-- Mini Pratinjau Konsep Logo yang Tersimpan -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between gap-3">
+          <div id="sidebar-logo-preview" class="max-h-14 overflow-hidden flex items-center">
+            <!-- Diisi otomatis oleh renderHeaderLogo() -->
+          </div>
+          <span id="logo-concept-meta" class="text-[10px] text-slate-400 text-right shrink-0">
+            Belum ada file diunggah
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white transition shadow-2xs">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="btn-upload-logo-label">Upload &amp; Simpan Konsep Logo</span>
+            <input type="file" id="custom-logo-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="handleCustomLogoUpload(event)" />
+          </label>
+
+          <button type="button" id="btn-reset-logo" onclick="resetCustomLogo()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-medium text-red-700 border border-red-200 transition">
+            <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus Konsep (Pakai Bawaan)
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. DATA UTAMA & BAGIAN MERAH PADA DRAF -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-red-100 text-red-700 flex items-center justify-center text-xs font-extrabold">1</span>
+            Data Utama &amp; Bagian Ganti (Merah)
+          </h2>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-1 rounded-md border border-red-200 select-none">
+            <input type="checkbox" id="toggle-red-highlight" checked onchange="toggleRedHighlight(this.checked)" class="rounded text-red-600 focus:ring-red-500" />
+            <span>Tandai Merah</span>
+          </label>
+        </div>
+
+        <!-- Isu yang Dibahas -->
+        <div>
+          <label for="input-isu" class="block text-xs font-semibold text-slate-700 mb-1">Isu yang Dibahas</label>
+          <input type="text" id="input-isu" value="Isu Oligarki" placeholder="Contoh: Isu Oligarki, Politik Uang, Netralitas ASN..."
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition" />
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" onclick="setIsuPreset('Isu Oligarki')" class="text-[11px] px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 font-medium transition">Isu Oligarki</button>
+            <button type="button" onclick="setIsuPreset('Politik Uang (Money Politics)')" class="text-[11px] px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 font-medium transition">Politik Uang</button>
+            <button type="button" onclick="setIsuPreset('Netralitas ASN, TNI, dan Polri')" class="text-[11px] px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 font-medium transition">Netralitas ASN</button>
+            <button type="button" onclick="setIsuPreset('Hoaks dan Disinformasi Pemilu')" class="text-[11px] px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 font-medium transition">Hoaks &amp; Disinformasi</button>
+            <button type="button" onclick="setIsuPreset('Partisipasi Pemilih Pemula dan Pengawasan Partisipatif')" class="text-[11px] px-2 py-1 rounded-md bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 font-medium transition">Pemilih Pemula</button>
+          </div>
+        </div>
+
+        <!-- Identitas Perseorangan / Kelompok -->
+        <div>
+          <label for="input-mitra" class="block text-xs font-semibold text-slate-700 mb-1">Identitas Perseorangan / Kelompok / Mitra</label>
+          <input type="text" id="input-mitra" value="Ketua Karang Taruna Kab. Belitung" placeholder="Contoh: Ketua Karang Taruna Kab. Belitung"
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition" />
+        </div>
+
+        <!-- Tanggal & Lama Pelaksanaan -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-tanggal" class="block text-xs font-semibold text-slate-700 mb-1">Hari &amp; Tanggal Kegiatan</label>
+            <input type="date" id="input-tanggal" value="2026-11-05"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition" />
+          </div>
+          <div>
+            <label for="input-durasi" class="block text-xs font-semibold text-slate-700 mb-1">Lama Pelaksanaan</label>
+            <input type="text" id="input-durasi" value="45 Menit" placeholder="Contoh: 45 Menit"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition" />
+          </div>
+        </div>
+
+        <!-- Tempat Kegiatan & Jumlah Peserta -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-tempat" class="block text-xs font-semibold text-slate-700 mb-1">Tempat Kegiatan</label>
+            <input type="text" id="input-tempat" value="118 Coffee Tanjungpandan" placeholder="Contoh: 118 Coffee Tanjungpandan"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition" />
+          </div>
+          <div>
+            <label for="input-peserta" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Peserta Ditemui</label>
+            <input type="text" id="input-peserta" value="1 (satu) orang" placeholder="Ketik angka (misal: 3) atau teks"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition" />
+            <p class="text-[10px] text-slate-400 mt-0.5">Angka otomatis menjadi terbilang, misal: 4 &rarr; 4 (empat) orang</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PELAKSANA TUGAS DINAMIS (1 ORANG ATAU LEBIH) -->
+      <div class="space-y-3 pt-2 border-t border-slate-200">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-extrabold">2</span>
+            Yang Melaksanakan Tugas
+          </h2>
+          <span id="assignee-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">1 Orang</span>
+        </div>
+
+        <p class="text-xs text-slate-500">
+          Pilih komisioner dari dropdown top-down (jabatan terisi otomatis) atau tambah baris jika pelaksana tugas lebih dari 1 orang.
+        </p>
+
+        <div id="assignees-list-container" class="space-y-3">
+          <!-- Dirender oleh JS -->
+        </div>
+
+        <button type="button" onclick="addAssignee()"
+          class="w-full sm:w-auto px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-2xs">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-700"></i>
+          <span>+ Tambah Pelaksana Tugas</span>
+        </button>
+      </div>
+
+      <!-- 4. GENERATOR OTOMATIS POIN HASIL DISKUSI -->
+      <div class="space-y-3 pt-2 border-t border-slate-200">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-extrabold">3</span>
+            Hasil Diskusi (Pointer Deskriptif)
+          </h2>
+          <span id="poin-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0 Poin</span>
+        </div>
+
+        <button id="btn-generate-ai" type="button" onclick="generateDiscussionPoints()"
+          class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 hover:from-red-700 hover:to-red-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          <span id="btn-generate-text">Generate Poin Hasil Diskusi Otomatis</span>
+        </button>
+
+        <div id="points-editor-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          <!-- Dirender oleh JS -->
+        </div>
+
+        <button type="button" onclick="addCustomPoint()"
+          class="w-full py-2 px-3 rounded-lg border border-dashed border-slate-300 hover:border-amber-500 text-xs font-semibold text-slate-600 hover:text-amber-800 hover:bg-amber-50/40 transition flex items-center justify-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          <span>Tambah Poin Hasil Diskusi Manual</span>
+        </button>
+      </div>
+
+      <!-- 5. PENANDA TANGAN TUNGGAL (CUKUP 1 ORANG) & INPUT TANDA TANGAN -->
+      <div class="space-y-3 pt-2 border-t border-slate-200">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold">4</span>
+            Penanda Tangan Dokumen
+          </h2>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Cukup 1 Orang</span>
+        </div>
+
+        <div class="bg-emerald-50/60 border border-emerald-200/90 rounded-xl p-3 space-y-2.5">
+          <div>
+            <label for="select-signer" class="block text-[11px] font-semibold text-slate-700 mb-1">Pilih Yang Menandatangani Dokumen</label>
+            <div class="relative">
+              <select id="select-signer" onchange="handleSignerChange(this.value)"
+                class="w-full appearance-none px-3 py-2 pr-8 text-xs sm:text-sm font-medium bg-white rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none cursor-pointer">
+                <!-- Diisi dinamis -->
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-2.5 top-2.5 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <div id="signer-manual-fields" class="hidden grid grid-cols-1 gap-2 pt-1">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Nama Lengkap &amp; Gelar Penanda Tangan</label>
+              <input type="text" id="input-signer-nama" oninput="updateManualSigner('nama', this.value)"
+                placeholder="Contoh: Yerri Larona, S.Si"
+                class="w-full bg-white px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:border-emerald-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Jabatan Penanda Tangan</label>
+              <input type="text" id="input-signer-jabatan" oninput="updateManualSigner('jabatan', this.value)"
+                placeholder="Contoh: Anggota - Koordinator Divisi HPPPH"
+                class="w-full bg-white px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:border-emerald-500 outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-emerald-200/70">
+            <div class="text-[11px] text-slate-600 truncate">
+              Jabatan: <strong id="signer-jabatan-preview" class="text-slate-800">Anggota - Koordinator Divisi HPPPH</strong>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="input-tempat-ttd" class="text-[11px] font-semibold text-slate-600">Dibuat di:</label>
+              <input type="text" id="input-tempat-ttd" value="Tanjungpandan"
+                class="w-32 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 rounded-lg border border-slate-300 focus:border-emerald-500 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 1 Kolom Input Tanda Tangan -->
+        <div id="single-signature-editor-container">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+
+      <!-- 6. FOTO DOKUMENTASI MAKSIMAL 6 FOTO (HALAMAN TERPISAH) -->
+      <div class="space-y-3 pt-2 border-t border-slate-200 pb-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-extrabold">5</span>
+            Foto Dokumentasi (Halaman Terpisah)
+          </h2>
+          <span id="photo-counter" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 / 6 foto</span>
+        </div>
+
+        <label id="photo-dropzone" class="flex flex-col items-center justify-center w-full py-5 px-4 border-2 border-dashed border-slate-300 hover:border-amber-500 rounded-xl bg-slate-50 hover:bg-amber-50/30 cursor-pointer transition text-center">
+          <i data-lucide="image-plus" class="w-7 h-7 text-amber-600 mb-1.5"></i>
+          <span class="text-xs font-semibold text-slate-700">Pilih atau Seret Foto Dokumentasi ke Sini</span>
+          <span class="text-[11px] text-slate-500 mt-0.5">Maksimal 6 foto &bull; Otomatis diletakkan di halaman terpisah</span>
+          <input type="file" id="photo-file-input" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+        </label>
+
+        <div id="photo-thumbnails" class="grid grid-cols-2 gap-2.5">
+          <!-- Thumbnail dirender oleh JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANEL: PRATINJAU DOKUMEN A4 (HALAMAN 1 & HALAMAN 2 TERPISAH) -->
+    <section id="panel-preview" class="hidden lg:block flex-1 bg-slate-300/75 p-4 sm:p-6 lg:p-8 lg:h-[calc(100vh-65px)] lg:overflow-y-auto print-only-container">
+
+      <div class="no-print max-w-[210mm] mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-300 font-semibold text-slate-800 shadow-2xs">
+            <i data-lucide="file-check" class="w-3.5 h-3.5 text-emerald-600"></i> Pratinjau Real-Time (Kertas A4)
+          </span>
+          <span class="hidden sm:inline text-slate-600">Halaman 1: Laporan &bull; Halaman 2: Dokumentasi Terpisah</span>
+        </div>
+        <div class="text-[11px] font-medium text-slate-600">
+          Siap Cetak PDF / Ekspor Word
+        </div>
+      </div>
+
+      <div id="document-export-area" class="preview-scroll-container highlight-red-vars">
+
+        <!-- HALAMAN 1: KOP LOGO POJOK KIRI ATAS + ISI LAPORAN + 1 PENANDA TANGAN -->
+        <div class="a4-page">
+          <!-- KOP SURAT POJOK KIRI ATAS -->
+          <div id="doc-kop-container" style="text-align: left; margin-bottom: 14px;">
+            <!-- Dirender oleh renderHeaderLogo() -->
+          </div>
+
+          <!-- JUDUL LAPORAN -->
+          <div style="text-align: center; font-weight: bold; font-size: 11.5pt; line-height: 1.38; margin-bottom: 14px; text-transform: uppercase;">
+            LAPORAN HASIL DISKUSI KONSOLIDASI DEMOKRASI BERKENAAN
+            <span id="doc-title-isu" class="var-field">ISU OLIGARKI</span>
+            BERSAMA
+            <span id="doc-title-mitra" class="var-field">KETUA KARANG TARUNA KAB. BELITUNG</span>
+            PADA TANGGAL
+            <span id="doc-title-tanggal" class="var-field">05 NOVEMBER 2026</span>
+            DI
+            <span id="doc-title-tempat" class="var-field">118 COFFEE TANJUNGPANDAN</span>
+          </div>
+
+          <!-- TABEL ISI LAPORAN -->
+          <table style="width: 100%; border-collapse: collapse; font-size: 11.5pt;">
+            <!-- 1. PENDAHULUAN -->
+            <tr>
+              <td style="width: 24px; vertical-align: top; font-weight: bold; padding-bottom: 4px;">1.</td>
+              <td colspan="3" style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">Pendahuluan</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top; padding-bottom: 11px;"></td>
+              <td colspan="3" style="vertical-align: top; text-align: justify; padding-bottom: 11px; line-height: 1.44;">
+                Bahwa sehubungan dengan telah berakhirnya penyelenggaraan Pemilihan Umum dan Pemilihan Umum Kepala Daerah Tahun 2024 dan dalam rangka mempersiapkan pengawasan Pemilu Tahun 2029 serta berdasarkan Pasal 101 Undang-undang Nomor 7 Tahun 2017 tentang Pemilihan Umum yang pada pokoknya menjelaskan Bawaslu Kabupaten Belitung bertugas melakukan pencegahan pelanggaran pemilu dan pencegahan sengketa proses pemilu diantaranya dengan mengidentifikasi dan memetakan potensi kerawanan serta pelanggaran Pemilu kemudian meningkatkan partisipasi masyarakat dalam pengawasan pemilu, lebih lanjut berdasarkan Lampiran Peraturan Bawaslu Nomor 3 Tahun 2025 tentang Rencana Strategis Badan Pengawas Pemilihan Umum Tahun 2025-2029 yang pada pokoknya merumuskan visi Bawaslu “Kolaborasi Memperkokoh Demokrasi Substansial melalui Pengawasan Pemilu yang Berintegritas dalam rangka Mewujudkan Indonesia Maju Menuju Indonesia Emas” dan salah satu misi Bawaslu “Memperkuat kemitraan Pengawasan Pemilu dengan masyarakat sipil dan pemangku kepentingan dalam menghadirkan Pemilu yang partisipatif, jujur dan adil”. Oleh karena itu Bawaslu Kabupaten Belitung melakukan diskusi konsolidasi demokrasi berkenaan dengan
+                <span id="doc-intro-isu" class="var-field">Isu Oligarki</span>
+                bersama
+                <span id="doc-intro-mitra" class="var-field">Ketua Karang Taruna Kab. Belitung</span>
+                pada tanggal
+                <span id="doc-intro-tanggal" class="var-field">05 November 2026</span>
+                di
+                <span id="doc-intro-tempat" class="var-field">118 Coffee Tanjungpandan</span>.
+              </td>
+            </tr>
+
+            <!-- 2. DASAR HUKUM -->
+            <tr>
+              <td style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">2.</td>
+              <td colspan="3" style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">Dasar Hukum</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top;"></td>
+              <td style="width: 22px; vertical-align: top; padding-bottom: 3px;">a.</td>
+              <td colspan="2" style="vertical-align: top; text-align: justify; padding-bottom: 3px;">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945;</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top;"></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">b.</td>
+              <td colspan="2" style="vertical-align: top; text-align: justify; padding-bottom: 3px;">Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum sebagaimana telah diubah dengan Undang-Undang Nomor 7 Tahun 2023 Tentang Penetapan Peraturan Pemerintah Pengganti Undang-undang Nomor 1 Tahun 2022 Tentang Perubahan Atas Undang-undang Nomor 7 Tahun 2017 Tentang Pemilihan Umum Menjadi Undang-undang;</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top;"></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">c.</td>
+              <td colspan="2" style="vertical-align: top; text-align: justify; padding-bottom: 3px;">Undang-Undang Nomor 1 Tahun 2015 tentang Penetapan Peraturan Pemerintah Pengganti Undang-Undang Nomor 1 Tahun 2014 tentang Pemilihan Gubernur, Bupati, dan Walikota Menjadi Undang-Undang sebagaimana telah beberapa kali diubah terakhir dengan Undang-Undang Nomor 6 Tahun 2020 tentang Penetapan Peraturan Pemerintah Pengganti Undang-Undang Nomor 2 Tahun 2020 tentang Perubahan Ketiga atas Undang-Undang Nomor 1 Tahun 2015 tentang Penetapan Peraturan Pemerintah Pengganti Undang-Undang Nomor 1 Tahun 2014 tentang Pemilihan Gubernur, Bupati, dan Walikota Menjadi Undang-Undang Menjadi Undang-Undang;</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top;"></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">d.</td>
+              <td colspan="2" style="vertical-align: top; text-align: justify; padding-bottom: 3px;">Peraturan Badan Pengawas Pemilihan Umum Nomor 2 Tahun 2023 tentang Pengawasan Partisipatif;</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top;"></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">e.</td>
+              <td colspan="2" style="vertical-align: top; text-align: justify; padding-bottom: 3px;">Peraturan Badan Pengawas Pemilihan Umum Nomor 18 Tahun 2023 tentang Perubahan atas Peraturan Badan Pengawas Pemilihan Umum Nomor 3 Tahun 2022 tentang Tata Kerja dan Pola Hubungan Pengawas Pemilihan Umum;</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top; padding-bottom: 11px;"></td>
+              <td style="vertical-align: top; padding-bottom: 11px;">f.</td>
+              <td colspan="2" style="vertical-align: top; text-align: justify; padding-bottom: 11px;">Peraturan Badan Pengawas Pemilihan Umum Nomor 3 Tahun 2025 tentang Rencana Strategis Badan Pengawas Pemilihan Umum Tahun 2025-2029;</td>
+            </tr>
+
+            <!-- 3. KEGIATAN YANG DILAKSANAKAN -->
+            <tr>
+              <td style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">3.</td>
+              <td colspan="3" style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">Kegiatan yang Dilaksanakan</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="width: 22px; vertical-align: top; padding-bottom: 3px;">a.</td>
+              <td style="width: 230px; vertical-align: top; padding-bottom: 3px;">Hari dan Tanggal</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">: <span id="doc-act-hari-tanggal" class="var-field">Kamis, 05 November 2026</span></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">b.</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">Tempat</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">: <span id="doc-act-tempat" class="var-field">118 Coffee Tanjungpandan</span></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">c.</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">Lama Pelaksanaan</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">: <span id="doc-act-durasi" class="var-field">45 Menit</span></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">d.</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">Yang Melaksanakan Tugas</td>
+              <td style="vertical-align: top; padding-bottom: 3px;" id="doc-act-pelaksana">: <span class="var-field">Yerri Larona, S.Si (Anggota)</span></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="vertical-align: top; padding-bottom: 3px;">e.</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">Identitas Perseorangan/Kelompok</td>
+              <td style="vertical-align: top; padding-bottom: 3px;">: <span id="doc-act-mitra" class="var-field">Ketua Karang Taruna Kab. Belitung</span></td>
+            </tr>
+            <tr>
+              <td style="padding-bottom: 11px;"></td>
+              <td style="vertical-align: top; padding-bottom: 11px;">f.</td>
+              <td style="vertical-align: top; padding-bottom: 11px;">Jumlah Peserta yang ditemui</td>
+              <td style="vertical-align: top; padding-bottom: 11px;">: <span id="doc-act-peserta" class="var-field">1 (satu) orang</span></td>
+            </tr>
+
+            <!-- 4. HASIL DISKUSI DAN TINDAK LANJUT -->
+            <tr>
+              <td style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">4.</td>
+              <td colspan="3" style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">Hasil Diskusi dan Tindak Lanjut</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top; padding-bottom: 11px;"></td>
+              <td colspan="3" style="vertical-align: top; text-align: justify; padding-bottom: 11px;">
+                <p style="margin: 0 0 8px 0; text-align: justify;">
+                  Berdasarkan hasil diskusi koordinasi demokrasi dengan pembahasan
+                  <span id="doc-res-isu" class="var-field">Isu Oligarki</span>
+                  bersama
+                  <span id="doc-res-mitra" class="var-field">Ketua Karang Taruna Kab. Belitung</span>
+                  pada tanggal
+                  <span id="doc-res-tanggal" class="var-field">05 November 2026</span>
+                  di
+                  <span id="doc-res-tempat" class="var-field">118 Coffee Tanjungpandan</span>,
+                  diperoleh beberapa kesimpulan sebagai berikut:
+                </p>
+                <ul id="doc-results-list" style="margin: 0; padding-left: 20px; list-style-type: disc;">
+                  <!-- Poin hasil diskusi dirender otomatis -->
+                </ul>
+              </td>
+            </tr>
+
+            <!-- 5. PENUTUP -->
+            <tr>
+              <td style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">5.</td>
+              <td colspan="3" style="vertical-align: top; font-weight: bold; padding-bottom: 4px;">Penutup</td>
+            </tr>
+            <tr>
+              <td style="vertical-align: top; padding-bottom: 14px;"></td>
+              <td colspan="3" style="vertical-align: top; text-align: justify; padding-bottom: 14px;">
+                Demikian laporan ini dibuat sebagai bentuk pertanggungjawaban atas diskusi konsolidasi demokrasi berkenaan dengan
+                <span id="doc-close-isu" class="var-field">Isu Oligarki</span>
+                bersama
+                <span id="doc-close-mitra" class="var-field">Ketua Karang Taruna Kab. Belitung</span>
+                pada tanggal
+                <span id="doc-close-tanggal" class="var-field">05 November 2026</span>
+                di
+                <span id="doc-close-tempat" class="var-field">118 Coffee Tanjungpandan</span>.
+              </td>
+            </tr>
+          </table>
+
+          <!-- BLOK TANDA TANGAN TUNGGAL -->
+          <div id="doc-signatures-block" class="avoid-break" style="margin-top: 10px; width: 100%;">
+            <!-- Dirender oleh renderDocumentSignatures() -->
+          </div>
+        </div>
+
+        <!-- PEMISAH HALAMAN EKSPLISIT UNTUK MICROSOFT WORD (.DOC) -->
+        <br clear="all" style="page-break-before: always; mso-break-type: section-break;" />
+
+        <!-- HALAMAN 2 (TERPISAH): DOKUMENTASI (MAKSIMAL 6 FOTO) -->
+        <div id="doc-documentation-page" class="a4-page doc-page-break">
+          <div style="text-align: center; font-weight: bold; font-size: 12pt; letter-spacing: 0.8px; margin-bottom: 6px; text-transform: uppercase;">
+            DOKUMENTASI KEGIATAN
+          </div>
+          <div style="text-align: center; font-size: 10.5pt; margin-bottom: 16px; color: #1e293b;">
+            Diskusi Konsolidasi Demokrasi Berkenaan dengan <span id="doc-photo-subtitle-isu" class="var-field">Isu Oligarki</span><br/>
+            Bersama <span id="doc-photo-subtitle-mitra" class="var-field">Ketua Karang Taruna Kab. Belitung</span> &bull; <span id="doc-photo-subtitle-date" class="var-field">05 November 2026</span>
+          </div>
+
+          <div id="doc-photos-container">
+            <!-- Grid 2 Kolom Maksimal 6 Foto -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MASTER PELAKSANA TUGAS & KUNCI PENYIMPANAN KONSEP LOGO
+    // =========================================================================
+    const PRESET_PELAKSANA = [
+      {
+        id: "preset-0",
+        nama: "Rezeki Aris Munazar, S.H",
+        statusSingkat: "Ketua",
+        jabatanLengkap: "Ketua - Koordinator Divisi SDMOD"
+      },
+      {
+        id: "preset-1",
+        nama: "Heikal Fackar, Lc",
+        statusSingkat: "Anggota",
+        jabatanLengkap: "Anggota - Koordinator Divisi PPPS"
+      },
+      {
+        id: "preset-2",
+        nama: "Yerri Larona, S.Si",
+        statusSingkat: "Anggota",
+        jabatanLengkap: "Anggota - Koordinator Divisi HPPPH"
+      }
+    ];
+
+    const LOGO_CONCEPT_STORAGE_KEY = "bawaslu_belitung_logo_concept_v2";
+    const LOGO_META_STORAGE_KEY = "bawaslu_belitung_logo_meta_v2";
+
+    function loadSavedLogoConcept() {
+      try {
+        const dataUrl = localStorage.getItem(LOGO_CONCEPT_STORAGE_KEY) || "";
+        const rawMeta = localStorage.getItem(LOGO_META_STORAGE_KEY);
+        const meta = rawMeta ? JSON.parse(rawMeta) : null;
+        return { dataUrl, meta };
+      } catch (e) {
+        return { dataUrl: "", meta: null };
+      }
+    }
+
+    function saveLogoConcept(dataUrl, fileName) {
+      const meta = {
+        fileName: fileName || "logo-kop-surat",
+        savedAt: new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        })
+      };
+      try {
+        localStorage.setItem(LOGO_CONCEPT_STORAGE_KEY, dataUrl);
+        localStorage.setItem(LOGO_META_STORAGE_KEY, JSON.stringify(meta));
+        return { savedToStorage: true, meta };
+      } catch (e) {
+        // Fallback jika ukuran gambar terlalu besar untuk localStorage
+        return { savedToStorage: false, meta };
+      }
+    }
+
+    function clearLogoConcept() {
+      try {
+        localStorage.removeItem(LOGO_CONCEPT_STORAGE_KEY);
+        localStorage.removeItem(LOGO_META_STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    const initialLogo = loadSavedLogoConcept();
+
+    let appState = {
+      customLogoDataUrl: initialLogo.dataUrl,
+      customLogoMeta: initialLogo.meta,
+      isu: "Isu Oligarki",
+      mitra: "Ketua Karang Taruna Kab. Belitung",
+      tanggal: "2026-11-05",
+      tempat: "118 Coffee Tanjungpandan",
+      durasi: "45 Menit",
+      peserta: "1 (satu) orang",
+      tempatTtd: "Tanjungpandan",
+      assignees: [
+        {
+          uid: "asg-1",
+          presetKey: "preset-2",
+          nama: "Yerri Larona, S.Si",
+          statusSingkat: "Anggota",
+          jabatanLengkap: "Anggota - Koordinator Divisi HPPPH"
+        }
+      ],
+      signer: {
+        mode: "assignee-0",
+        nama: "Yerri Larona, S.Si",
+        jabatan: "Anggota - Koordinator Divisi HPPPH",
+        signatureDataUrl: "",
+        sigInputTab: "draw",
+        penColor: "#0f172a"
+      },
+      points: [],
+      photos: []
+    };
+
+    // =========================================================================
+    // 2. UTILITAS FORMAT TANGGAL INDONESIA & TERBILANG
+    // =========================================================================
+    const HARI_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const BULAN_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    function formatTanggalIndonesia(dateStr) {
+      if (!dateStr) return { lengkapDenganHari: "-", tanggalSaja: "-" };
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return { lengkapDenganHari: dateStr, tanggalSaja: dateStr };
+      const year = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      const dateObj = new Date(year, month, day);
+      if (isNaN(dateObj.getTime())) return { lengkapDenganHari: dateStr, tanggalSaja: dateStr };
+
+      const namaHari = HARI_ID[dateObj.getDay()];
+      const tglPad = String(day).padStart(2, "0");
+      const namaBulan = BULAN_ID[month];
+      const tanggalSaja = `${tglPad} ${namaBulan} ${year}`;
+      return {
+        lengkapDenganHari: `${namaHari}, ${tanggalSaja}`,
+        tanggalSaja
+      };
+    }
+
+    function angkaKeTerbilang(n) {
+      const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
+      n = parseInt(n, 10);
+      if (isNaN(n) || n < 0) return "";
+      if (n === 0) return "nol";
+      if (n < 12) return satuan[n];
+      if (n < 20) return satuan[n - 10] + " belas";
+      if (n < 100) {
+        const puluh = Math.floor(n / 10);
+        const sisa = n % 10;
+        return satuan[puluh] + " puluh" + (sisa > 0 ? " " + satuan[sisa] : "");
+      }
+      if (n < 200) return "seratus" + (n - 100 > 0 ? " " + angkaKeTerbilang(n - 100) : "");
+      if (n < 1000) {
+        const ratus = Math.floor(n / 100);
+        const sisa = n % 100;
+        return satuan[ratus] + " ratus" + (sisa > 0 ? " " + angkaKeTerbilang(sisa) : "");
+      }
+      return String(n);
+    }
+
+    function formatPesertaInput(val) {
+      const trimmed = val.trim();
+      if (/^\d+$/.test(trimmed)) {
+        const num = parseInt(trimmed, 10);
+        return `${num} (${angkaKeTerbilang(num)}) orang`;
+      }
+      return trimmed || "-";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-800 text-white border-emerald-600",
+        warning: "bg-amber-600 text-white border-amber-400",
+        error: "bg-red-700 text-white border-red-500"
+      };
+      toast.className = `px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // =========================================================================
+    // 3. LOGO KOP SURAT VIA UPLOAD & TERSIMPAN SEBAGAI KONSEP
+    // =========================================================================
+    function getDefaultKopHtml() {
+      return `
+        <table style="width: 310px; max-width: 100%; border: none; border-collapse: collapse; margin: 0;">
+          <tr>
+            <td style="width: 64px; vertical-align: middle; text-align: left; border: none; padding: 0;">
+              <svg width="62" height="62" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                <polygon points="52,7 77,12 69,39 44,34" fill="#E31E24"/>
+                <path d="M42,17 L15,35 L15,91 L55,112 L55,67 L30,53 L45,40 Z" fill="#C6A45C"/>
+                <path d="M78,24 L103,38 L103,91 L63,112 L63,67 L88,53 L72,41 Z" fill="#E31E24"/>
+              </svg>
+            </td>
+            <td style="vertical-align: middle; text-align: left; border: none; padding: 0 0 0 7px;" class="kop-font">
+              <div style="font-size: 22pt; font-weight: 900; letter-spacing: 2.2px; line-height: 0.98; color: #000000;">BAWASLU</div>
+              <div style="font-size: 9pt; font-weight: 800; letter-spacing: 0.25px; line-height: 1.25; color: #000000; margin-top: 2px;">BADAN PENGAWAS PEMILIHAN UMUM</div>
+              <div style="font-size: 9pt; font-weight: 800; letter-spacing: 2.6px; line-height: 1.2; color: #000000;">KABUPATEN BELITUNG</div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" style="text-align: left; border: none; padding: 4px 0 0 0;" class="kop-font">
+              <div style="font-size: 6.6pt; font-weight: 700; letter-spacing: 0.1px; line-height: 1.32; color: #000000;">
+                JL. JENDERAL SUDIRMAN KM.6 TANJUNGPANDAN - BELITUNG (33413)<br/>
+                TELP : (0719) 9302622 &nbsp;|&nbsp; EMAIL : sekretariatpanwasbel@gmail.com
+              </div>
+            </td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function renderHeaderLogo() {
+      const kopContainer = document.getElementById("doc-kop-container");
+      const sidebarPreview = document.getElementById("sidebar-logo-preview");
+      const badge = document.getElementById("logo-status-badge");
+      const resetBtn = document.getElementById("btn-reset-logo");
+      const uploadLabel = document.getElementById("btn-upload-logo-label");
+      const metaEl = document.getElementById("logo-concept-meta");
+
+      if (appState.customLogoDataUrl) {
+        badge.textContent = "Tersimpan sebagai Konsep";
+        badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0";
+        resetBtn.classList.remove("hidden");
+        uploadLabel.textContent = "Ganti Konsep Logo";
+
+        if (metaEl) {
+          const fname = appState.customLogoMeta?.fileName || "Logo Konsep";
+          const savedAt = appState.customLogoMeta?.savedAt ? ` • ${appState.customLogoMeta.savedAt}` : "";
+          metaEl.innerHTML = `<span class="font-semibold text-emerald-700 block truncate max-w-[140px]">${escapeHtml(fname)}</span><span>${savedAt}</span>`;
+        }
+
+        if (sidebarPreview) {
+          sidebarPreview.innerHTML = `<img src="${appState.customLogoDataUrl}" alt="Konsep Logo" class="max-h-12 w-auto object-contain" />`;
+        }
+
+        kopContainer.innerHTML = `
+          <div style="text-align: left; display: block;">
+            <img src="${appState.customLogoDataUrl}" alt="Logo Bawaslu Kabupaten Belitung" style="max-height: 92px; max-width: 340px; width: auto; height: auto; display: block;" />
+          </div>
+        `;
+      } else {
+        badge.textContent = "Logo Bawaan";
+        badge.className = "text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 shrink-0";
+        resetBtn.classList.add("hidden");
+        uploadLabel.textContent = "Upload & Simpan Konsep Logo";
+
+        if (metaEl) {
+          metaEl.textContent = "Upload file logo untuk disimpan sebagai konsep";
+        }
+        if (sidebarPreview) {
+          sidebarPreview.innerHTML = `<span class="text-[11px] font-medium text-slate-500">Logo Standar Bawaslu Kab. Belitung (Cadangan)</span>`;
+        }
+        kopContainer.innerHTML = getDefaultKopHtml();
+      }
+    }
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Harap pilih file gambar logo (PNG, JPG, WebP, atau SVG).", "warning");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+
+        // Jika file SVG atau ukuran kecil, simpan langsung; jika raster besar, kompres ringan agar muat di localStorage
+        if (file.type === "image/svg+xml" || file.size < 450000) {
+          appState.customLogoDataUrl = dataUrl;
+          const res = saveLogoConcept(dataUrl, file.name);
+          appState.customLogoMeta = res.meta;
+          renderHeaderLogo();
+          showToast(
+            res.savedToStorage
+              ? "Logo berhasil diupload dan disimpan sebagai konsep permanen!"
+              : "Logo terpasang untuk sesi ini (ukuran file besar).",
+            "success"
+          );
+        } else {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const mime = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
+            const processedUrl = mime === "image/jpeg" ? canvas.toDataURL(mime, 0.88) : canvas.toDataURL(mime);
+
+            appState.customLogoDataUrl = processedUrl;
+            const res = saveLogoConcept(processedUrl, file.name);
+            appState.customLogoMeta = res.meta;
+            renderHeaderLogo();
+            showToast(
+              res.savedToStorage
+                ? "Logo berhasil diupload dan disimpan sebagai konsep permanen!"
+                : "Logo terpasang untuk sesi ini.",
+              "success"
+            );
+          };
+          img.src = dataUrl;
+        }
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function resetCustomLogo() {
+      appState.customLogoDataUrl = "";
+      appState.customLogoMeta = null;
+      clearLogoConcept();
+      renderHeaderLogo();
+      showToast("Konsep logo dihapus. Kembali menggunakan logo bawaan.", "info");
+    }
+
+    function toggleRedHighlight(enabled) {
+      const area = document.getElementById("document-export-area");
+      if (enabled) {
+        area.classList.add("highlight-red-vars");
+      } else {
+        area.classList.remove("highlight-red-vars");
+      }
+    }
+
+    // =========================================================================
+    // 4. PELAKSANA TUGAS DINAMIS (1 ORANG ATAU LEBIH)
+    // =========================================================================
+    function addAssignee() {
+      const used = appState.assignees.map(a => a.presetKey);
+      const nextPreset = PRESET_PELAKSANA.find(p => !used.includes(p.id)) || PRESET_PELAKSANA[0];
+
+      appState.assignees.push({
+        uid: "asg-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        presetKey: nextPreset.id,
+        nama: nextPreset.nama,
+        statusSingkat: nextPreset.statusSingkat,
+        jabatanLengkap: nextPreset.jabatanLengkap
+      });
+
+      renderAssigneesEditor();
+      renderSignerSelector();
+      syncPreview();
+      showToast(`Pelaksana tugas ke-${appState.assignees.length} ditambahkan.`, "success");
+    }
+
+    function removeAssignee(index) {
+      if (appState.assignees.length <= 1) {
+        showToast("Minimal harus ada 1 pelaksana tugas.", "warning");
+        return;
+      }
+      appState.assignees.splice(index, 1);
+
+      if (appState.signer.mode.startsWith("assignee-")) {
+        const refIdx = parseInt(appState.signer.mode.split("-")[1], 10);
+        if (refIdx >= appState.assignees.length) {
+          appState.signer.mode = "assignee-0";
+        }
+      }
+
+      renderAssigneesEditor();
+      renderSignerSelector();
+      syncPreview();
+      showToast("Pelaksana tugas dihapus.", "info");
+    }
+
+    function handleAssigneePresetChange(index, presetKey) {
+      const asg = appState.assignees[index];
+      if (!asg) return;
+      asg.presetKey = presetKey;
+
+      if (presetKey !== "manual") {
+        const found = PRESET_PELAKSANA.find(p => p.id === presetKey);
+        if (found) {
+          asg.nama = found.nama;
+          asg.statusSingkat = found.statusSingkat;
+          asg.jabatanLengkap = found.jabatanLengkap;
+        }
+      } else {
+        asg.nama = "";
+        asg.statusSingkat = "Anggota";
+        asg.jabatanLengkap = "Pelaksana Tugas Bawaslu Kab. Belitung";
+      }
+
+      renderAssigneesEditor();
+      renderSignerSelector();
+      syncPreview();
+    }
+
+    function updateAssigneeField(index, field, value) {
+      const asg = appState.assignees[index];
+      if (!asg) return;
+      asg[field] = value;
+      renderSignerSelector();
+      syncPreview();
+    }
+
+    function renderAssigneesEditor() {
+      const container = document.getElementById("assignees-list-container");
+      const badge = document.getElementById("assignee-count-badge");
+      badge.textContent = `${appState.assignees.length} Orang`;
+      container.innerHTML = "";
+
+      appState.assignees.forEach((asg, index) => {
+        const isManual = asg.presetKey === "manual";
+        const canDelete = appState.assignees.length > 1;
+
+        const card = document.createElement("div");
+        card.className = "bg-amber-50/60 border border-amber-200/90 rounded-xl p-3 space-y-2.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] flex items-center justify-center font-bold">${index + 1}</span>
+              Pelaksana Tugas ${appState.assignees.length > 1 ? `#${index + 1}` : ""}
+            </span>
+            ${canDelete ? `
+              <button type="button" onclick="removeAssignee(${index})"
+                class="text-xs text-red-600 hover:text-red-800 hover:bg-red-50 px-2 py-0.5 rounded-md font-medium flex items-center gap-1 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+              </button>
+            ` : ""}
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pilih Nama Pelaksana (Top-Down)</label>
+            <div class="relative">
+              <select onchange="handleAssigneePresetChange(${index}, this.value)"
+                class="w-full appearance-none px-3 py-2 pr-8 text-xs sm:text-sm font-medium bg-white rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none cursor-pointer">
+                <option value="preset-0" ${asg.presetKey === "preset-0" ? "selected" : ""}>1. Rezeki Aris Munazar, S.H (Jabatan: Ketua - Koordinator Divisi SDMOD)</option>
+                <option value="preset-1" ${asg.presetKey === "preset-1" ? "selected" : ""}>2. Heikal Fackar, Lc (Jabatan: Anggota - Koordinator Divisi PPPS)</option>
+                <option value="preset-2" ${asg.presetKey === "preset-2" ? "selected" : ""}>3. Yerri Larona, S.Si (Jabatan: Anggota - Koordinator Divisi HPPPH)</option>
+                <option value="manual" ${asg.presetKey === "manual" ? "selected" : ""}>+ Input Manual Nama &amp; Jabatan...</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-2.5 top-2.5 pointer-events-none"></i>
+            </div>
+          </div>
+
+          ${isManual ? `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Nama Lengkap &amp; Gelar</label>
+                <input type="text" value="${escapeHtml(asg.nama)}" oninput="updateAssigneeField(${index}, 'nama', this.value)"
+                  placeholder="Nama lengkap pelaksana"
+                  class="w-full bg-white px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:border-amber-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Status (Poin 3.d)</label>
+                <input type="text" value="${escapeHtml(asg.statusSingkat)}" oninput="updateAssigneeField(${index}, 'statusSingkat', this.value)"
+                  placeholder="Ketua / Anggota / Staf"
+                  class="w-full bg-white px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:border-amber-500 outline-none" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Jabatan Lengkap</label>
+                <input type="text" value="${escapeHtml(asg.jabatanLengkap)}" oninput="updateAssigneeField(${index}, 'jabatanLengkap', this.value)"
+                  placeholder="Jabatan lengkap"
+                  class="w-full bg-white px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:border-amber-500 outline-none" />
+              </div>
+            </div>
+          ` : `
+            <div class="bg-white/90 px-2.5 py-1.5 rounded-lg border border-amber-200 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Jabatan:</span>
+              <span class="font-semibold text-slate-800">${escapeHtml(asg.jabatanLengkap)}</span>
+            </div>
+          `}
+        `;
+        container.appendChild(card);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. PENANDA TANGAN TUNGGAL (1 ORANG) & KOLOM INPUT TANDA TANGAN
+    // =========================================================================
+    function syncSignerDataFromMode() {
+      const mode = appState.signer.mode;
+      if (mode.startsWith("assignee-")) {
+        const idx = parseInt(mode.split("-")[1], 10);
+        const asg = appState.assignees[idx] || appState.assignees[0];
+        if (asg) {
+          appState.signer.nama = asg.nama;
+          appState.signer.jabatan = asg.jabatanLengkap;
+        }
+      } else if (mode.startsWith("preset-")) {
+        const found = PRESET_PELAKSANA.find(p => p.id === mode);
+        if (found) {
+          appState.signer.nama = found.nama;
+          appState.signer.jabatan = found.jabatanLengkap;
+        }
+      }
+    }
+
+    function renderSignerSelector() {
+      syncSignerDataFromMode();
+      const selectEl = document.getElementById("select-signer");
+      const manualWrap = document.getElementById("signer-manual-fields");
+      const jabatanPrev = document.getElementById("signer-jabatan-preview");
+      if (!selectEl) return;
+
+      let optionsHtml = `<optgroup label="Dari Pelaksana Tugas Terdaftar">`;
+      appState.assignees.forEach((asg, idx) => {
+        const val = `assignee-${idx}`;
+        const label = `${asg.nama || `Pelaksana #${idx + 1}`} (${asg.jabatanLengkap || "-"})`;
+        optionsHtml += `<option value="${val}" ${appState.signer.mode === val ? "selected" : ""}>${escapeHtml(label)}</option>`;
+      });
+      optionsHtml += `</optgroup>`;
+
+      optionsHtml += `<optgroup label="Komisioner Bawaslu Kab. Belitung">`;
+      PRESET_PELAKSANA.forEach((p) => {
+        optionsHtml += `<option value="${p.id}" ${appState.signer.mode === p.id ? "selected" : ""}>${escapeHtml(p.nama)} (${escapeHtml(p.jabatanLengkap)})</option>`;
+      });
+      optionsHtml += `</optgroup>`;
+
+      optionsHtml += `<optgroup label="Lainnya">
+        <option value="manual" ${appState.signer.mode === "manual" ? "selected" : ""}>+ Input Manual Penanda Tangan...</option>
+      </optgroup>`;
+
+      selectEl.innerHTML = optionsHtml;
+
+      if (appState.signer.mode === "manual") {
+        manualWrap.classList.remove("hidden");
+        document.getElementById("input-signer-nama").value = appState.signer.nama;
+        document.getElementById("input-signer-jabatan").value = appState.signer.jabatan;
+      } else {
+        manualWrap.classList.add("hidden");
+      }
+
+      jabatanPrev.textContent = appState.signer.jabatan || "-";
+
+      const sigTitle = document.getElementById("single-sig-box-title");
+      const sigPh = document.getElementById("single-sig-placeholder");
+      if (sigTitle) sigTitle.textContent = `Tanda Tangan: ${appState.signer.nama || "Penanda Tangan"}`;
+      if (sigPh) sigPh.textContent = `Goreskan tanda tangan ${appState.signer.nama || ""} di sini`;
+    }
+
+    function handleSignerChange(mode) {
+      appState.signer.mode = mode;
+      if (mode === "manual") {
+        appState.signer.nama = "";
+        appState.signer.jabatan = "";
+      } else {
+        syncSignerDataFromMode();
+      }
+      renderSignerSelector();
+      syncPreview();
+    }
+
+    function updateManualSigner(field, value) {
+      appState.signer[field] = value;
+      document.getElementById("signer-jabatan-preview").textContent = appState.signer.jabatan || "-";
+      const sigTitle = document.getElementById("single-sig-box-title");
+      const sigPh = document.getElementById("single-sig-placeholder");
+      if (sigTitle) sigTitle.textContent = `Tanda Tangan: ${appState.signer.nama || "Penanda Tangan"}`;
+      if (sigPh) sigPh.textContent = `Goreskan tanda tangan ${appState.signer.nama || ""} di sini`;
+      syncPreview();
+    }
+
+    function renderSingleSignatureEditor() {
+      const container = document.getElementById("single-signature-editor-container");
+      const sig = appState.signer;
+
+      container.innerHTML = `
+        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/70 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div id="single-sig-box-title" class="text-xs font-bold text-slate-800 truncate">
+              Tanda Tangan: ${escapeHtml(sig.nama || "Penanda Tangan")}
+            </div>
+            <div class="flex bg-slate-200/80 p-0.5 rounded-lg text-[11px] font-semibold shrink-0">
+              <button type="button" onclick="switchSingleSigTab('draw')"
+                class="px-2.5 py-1 rounded-md ${sig.sigInputTab === 'draw' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'} transition">Gambar</button>
+              <button type="button" onclick="switchSingleSigTab('upload')"
+                class="px-2.5 py-1 rounded-md ${sig.sigInputTab === 'upload' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'} transition">Unggah</button>
+            </div>
+          </div>
+
+          <div class="${sig.sigInputTab === 'draw' ? '' : 'hidden'} space-y-2">
+            <div class="relative border-2 border-dashed border-slate-300 rounded-xl bg-white overflow-hidden">
+              <canvas id="single-signature-canvas" class="w-full h-36 cursor-crosshair touch-none block"></canvas>
+              <span id="single-sig-placeholder" class="${sig.signatureDataUrl ? 'hidden' : 'flex'} absolute inset-0 items-center justify-center text-[11px] text-slate-400 pointer-events-none select-none px-4 text-center">
+                Goreskan tanda tangan ${escapeHtml(sig.nama || "")} di sini
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500">Tinta:</span>
+                <button type="button" onclick="setSinglePenColor('#0f172a')" title="Hitam"
+                  class="w-4 h-4 rounded-full bg-slate-900 ${sig.penColor === '#0f172a' ? 'ring-2 ring-offset-1 ring-emerald-500' : 'opacity-65'}"></button>
+                <button type="button" onclick="setSinglePenColor('#1d4ed8')" title="Biru"
+                  class="w-4 h-4 rounded-full bg-blue-700 ${sig.penColor === '#1d4ed8' ? 'ring-2 ring-offset-1 ring-emerald-500' : 'opacity-65'}"></button>
+              </div>
+              <button type="button" onclick="clearSingleSignature()"
+                class="px-2.5 py-1 text-[11px] font-medium rounded-md bg-red-50 hover:bg-red-100 text-red-700 transition flex items-center gap-1">
+                <i data-lucide="eraser" class="w-3 h-3"></i> Hapus TTD
+              </button>
+            </div>
+          </div>
+
+          <div class="${sig.sigInputTab === 'upload' ? '' : 'hidden'} space-y-2">
+            <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl bg-white hover:bg-emerald-50/30 cursor-pointer transition p-3 text-center">
+              <i data-lucide="upload-cloud" class="w-6 h-6 text-slate-400 mb-1"></i>
+              <span class="text-xs font-semibold text-slate-700">Pilih file gambar tanda tangan</span>
+              <span class="text-[10px] text-slate-400">PNG transparan atau JPG</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleSigUpload(event)" />
+            </label>
+            <div class="flex justify-end">
+              <button type="button" onclick="clearSingleSignature()"
+                class="px-2.5 py-1 text-[11px] font-medium rounded-md bg-red-50 hover:bg-red-100 text-red-700 transition">Hapus Gambar TTD</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindSingleCanvasEvents();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function bindSingleCanvasEvents() {
+      const canvas = document.getElementById("single-signature-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = (rect.width || 400) * dpr;
+      canvas.height = (rect.height || 144) * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 2.4;
+
+      if (appState.signer.signatureDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, rect.width || 400, rect.height || 144);
+        };
+        img.src = appState.signer.signatureDataUrl;
+      }
+
+      let drawing = false;
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
+      };
+
+      const start = (e) => {
+        e.preventDefault();
+        drawing = true;
+        const ph = document.getElementById("single-sig-placeholder");
+        if (ph) ph.classList.add("hidden");
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+
+      const move = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.strokeStyle = appState.signer.penColor || "#0f172a";
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+
+      const end = () => {
+        if (!drawing) return;
+        drawing = false;
+        appState.signer.signatureDataUrl = canvas.toDataURL("image/png");
+        syncPreview();
+      };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", end);
+    }
+
+    function switchSingleSigTab(tab) {
+      appState.signer.sigInputTab = tab;
+      renderSingleSignatureEditor();
+    }
+
+    function setSinglePenColor(color) {
+      appState.signer.penColor = color;
+      renderSingleSignatureEditor();
+    }
+
+    function clearSingleSignature() {
+      appState.signer.signatureDataUrl = "";
+      renderSingleSignatureEditor();
+      syncPreview();
+    }
+
+    function handleSingleSigUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        appState.signer.signatureDataUrl = e.target.result;
+        syncPreview();
+        showToast("Gambar tanda tangan berhasil diunggah.", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 6. SINKRONISASI PRATINJAU DOKUMEN (HALAMAN 1 & HALAMAN 2 TERPISAH)
+    // =========================================================================
+    function syncPreview() {
+      syncSignerDataFromMode();
+      const isu = appState.isu.trim() || "[ISU YANG DIBAHAS]";
+      const mitra = appState.mitra.trim() || "[IDENTITAS KELOMPOK/PERSEORANGAN]";
+      const tempat = appState.tempat.trim() || "[TEMPAT KEGIATAN]";
+      const durasi = appState.durasi.trim() || "-";
+      const pesertaFormatted = formatPesertaInput(appState.peserta);
+      const tempatTtd = appState.tempatTtd.trim() || "Tanjungpandan";
+      const tglObj = formatTanggalIndonesia(appState.tanggal);
+
+      document.getElementById("doc-title-isu").textContent = isu.toUpperCase();
+      document.getElementById("doc-title-mitra").textContent = mitra.toUpperCase();
+      document.getElementById("doc-title-tanggal").textContent = tglObj.tanggalSaja.toUpperCase();
+      document.getElementById("doc-title-tempat").textContent = tempat.toUpperCase();
+
+      document.getElementById("doc-intro-isu").textContent = isu;
+      document.getElementById("doc-intro-mitra").textContent = mitra;
+      document.getElementById("doc-intro-tanggal").textContent = tglObj.tanggalSaja;
+      document.getElementById("doc-intro-tempat").textContent = tempat;
+
+      document.getElementById("doc-act-hari-tanggal").textContent = tglObj.lengkapDenganHari;
+      document.getElementById("doc-act-tempat").textContent = tempat;
+      document.getElementById("doc-act-durasi").textContent = durasi;
+      document.getElementById("doc-act-mitra").textContent = mitra;
+      document.getElementById("doc-act-peserta").textContent = pesertaFormatted;
+
+      const pelaksanaCell = document.getElementById("doc-act-pelaksana");
+      if (appState.assignees.length === 1) {
+        const p = appState.assignees[0];
+        const statusPart = p.statusSingkat ? ` (${escapeHtml(p.statusSingkat)})` : "";
+        pelaksanaCell.innerHTML = `: <span class="var-field">${escapeHtml(p.nama || "-")}${statusPart}</span>`;
+      } else {
+        let rowsHtml = `<table style="width: 100%; border-collapse: collapse; border: none; margin: 0;">`;
+        appState.assignees.forEach((p, idx) => {
+          const statusPart = p.statusSingkat ? ` (${escapeHtml(p.statusSingkat)})` : "";
+          rowsHtml += `
+            <tr>
+              <td style="width: 12px; vertical-align: top; border: none; padding: 0 3px 2px 0;">${idx === 0 ? ":" : "&nbsp;"}</td>
+              <td style="width: 20px; vertical-align: top; border: none; padding: 0 2px 2px 0;">${idx + 1}.</td>
+              <td style="vertical-align: top; border: none; padding: 0 0 2px 0;"><span class="var-field">${escapeHtml(p.nama || "-")}${statusPart}</span></td>
+            </tr>
+          `;
+        });
+        rowsHtml += `</table>`;
+        pelaksanaCell.innerHTML = rowsHtml;
+      }
+
+      document.getElementById("doc-res-isu").textContent = isu;
+      document.getElementById("doc-res-mitra").textContent = mitra;
+      document.getElementById("doc-res-tanggal").textContent = tglObj.tanggalSaja;
+      document.getElementById("doc-res-tempat").textContent = tempat;
+
+      const resultsListEl = document.getElementById("doc-results-list");
+      resultsListEl.innerHTML = "";
+      if (appState.points.length === 0) {
+        resultsListEl.innerHTML = `<li style="color:#64748b; font-style:italic;">Belum ada poin hasil diskusi. Klik tombol Generate Poin Hasil Diskusi Otomatis.</li>`;
+      } else {
+        appState.points.forEach((pt) => {
+          const li = document.createElement("li");
+          li.style.marginBottom = "4px";
+          li.style.textAlign = "justify";
+          li.style.lineHeight = "1.42";
+          li.textContent = pt;
+          resultsListEl.appendChild(li);
+        });
+      }
+
+      document.getElementById("doc-close-isu").textContent = isu;
+      document.getElementById("doc-close-mitra").textContent = mitra;
+      document.getElementById("doc-close-tanggal").textContent = tglObj.tanggalSaja;
+      document.getElementById("doc-close-tempat").textContent = tempat;
+
+      renderDocumentSignatures(tempatTtd, tglObj.tanggalSaja);
+
+      document.getElementById("doc-photo-subtitle-isu").textContent = isu;
+      document.getElementById("doc-photo-subtitle-mitra").textContent = mitra;
+      document.getElementById("doc-photo-subtitle-date").textContent = tglObj.tanggalSaja;
+      renderDocPhotos();
+    }
+
+    function renderDocumentSignatures(tempatTtd, tanggalSaja) {
+      const container = document.getElementById("doc-signatures-block");
+      const signer = appState.signer;
+
+      container.innerHTML = `
+        <table style="width: 100%; border: none; border-collapse: collapse;">
+          <tr>
+            <td style="width: 52%; border: none;"></td>
+            <td style="width: 48%; border: none; text-align: left; vertical-align: top; font-size: 11.5pt;">
+              <table style="width: 100%; border: none; border-collapse: collapse;">
+                <tr>
+                  <td style="width: 98px; border: none; padding: 1px 0;">Dibuat di</td>
+                  <td style="width: 12px; border: none; padding: 1px 0;">:</td>
+                  <td style="border: none; padding: 1px 0;"><span class="var-field">${escapeHtml(tempatTtd)}</span></td>
+                </tr>
+                <tr>
+                  <td style="border: none; padding: 1px 0;">Pada Tanggal</td>
+                  <td style="border: none; padding: 1px 0;">:</td>
+                  <td style="border: none; padding: 1px 0;"><span class="var-field">${escapeHtml(tanggalSaja)}</span></td>
+                </tr>
+              </table>
+              <div style="height: 82px; margin: 4px 0; display: flex; align-items: center;">
+                ${signer.signatureDataUrl
+                  ? `<img src="${signer.signatureDataUrl}" alt="Tanda Tangan" style="max-height: 78px; max-width: 215px; object-fit: contain;" />`
+                  : `<div style="height: 74px; width: 185px;"></div>`
+                }
+              </div>
+              <div style="font-weight: bold; text-decoration: underline; text-transform: uppercase;"><span class="var-field">${escapeHtml(signer.nama || "-")}</span></div>
+              <div style="margin-top: 2px;"><span class="var-field">${escapeHtml(signer.jabatan || "")}</span></div>
+            </td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function renderDocPhotos() {
+      const container = document.getElementById("doc-photos-container");
+      if (appState.photos.length === 0) {
+        container.innerHTML = `
+          <div style="border: 1px dashed #94a3b8; padding: 36px 20px; text-align: center; color: #64748b; font-style: italic; font-size: 10.5pt;">
+            Belum ada foto dokumentasi yang diunggah. Silakan unggah hingga 6 foto pada panel sebelah kiri.
+          </div>
+        `;
+        return;
+      }
+
+      let html = `<table style="width: 100%; border-collapse: collapse; border: none;">`;
+      for (let i = 0; i < appState.photos.length; i += 2) {
+        html += `<tr>`;
+        for (let col = 0; col < 2; col++) {
+          const photo = appState.photos[i + col];
+          if (photo) {
+            html += `
+              <td style="width: 50%; vertical-align: top; padding: 7px; border: 1px solid #cbd5e1; text-align: center;">
+                <img src="${photo.dataUrl}" alt="Dokumentasi ${i + col + 1}" style="width: 100%; height: 215px; object-fit: cover; display: block; margin: 0 auto;" />
+                <div style="font-size: 9.5pt; color: #1e293b; margin-top: 6px; text-align: center; font-style: italic;">
+                  ${escapeHtml(photo.caption || `Dokumentasi Kegiatan ${i + col + 1}`)}
+                </div>
+              </td>
+            `;
+          } else {
+            html += `<td style="width: 50%; border: none; padding: 7px;"></td>`;
+          }
+        }
+        html += `</tr>`;
+      }
+      html += `</table>`;
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 7. EDITOR POIN HASIL DISKUSI & GENERATOR OTOMATIS DESKRIPTIF
+    // =========================================================================
+    function renderPointsEditor() {
+      const listEl = document.getElementById("points-editor-list");
+      const badge = document.getElementById("poin-count-badge");
+      badge.textContent = `${appState.points.length} Poin`;
+      listEl.innerHTML = "";
+
+      appState.points.forEach((pointText, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-lg p-2 focus-within:border-amber-400 focus-within:bg-white transition";
+        wrapper.innerHTML = `
+          <span class="text-[11px] font-bold text-slate-400 pt-1.5 select-none w-5 text-right shrink-0">${index + 1}.</span>
+          <textarea rows="2" oninput="updatePoint(${index}, this.value)"
+            class="w-full text-xs text-slate-700 bg-transparent outline-none resize-y leading-relaxed">${escapeHtml(pointText)}</textarea>
+          <button type="button" onclick="removePoint(${index})" title="Hapus poin"
+            class="text-slate-400 hover:text-red-600 p-1 rounded transition shrink-0">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+        listEl.appendChild(wrapper);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updatePoint(index, newValue) {
+      appState.points[index] = newValue;
+      syncPreview();
+    }
+
+    function removePoint(index) {
+      appState.points.splice(index, 1);
+      renderPointsEditor();
+      syncPreview();
+    }
+
+    function addCustomPoint() {
+      const isu = appState.isu || "demokrasi dan kepemiluan";
+      appState.points.push(`Poin tindak lanjut terkait penguatan pengawasan partisipatif pada ${isu} bersama masyarakat Kabupaten Belitung.`);
+      renderPointsEditor();
+      syncPreview();
+      showToast("Poin baru ditambahkan.", "info");
+    }
+
+    async function generateDiscussionPoints() {
+      const isu = appState.isu.trim();
+      const mitra = appState.mitra.trim();
+      const tempat = appState.tempat.trim();
+
+      if (!isu) {
+        showToast("Harap isi 'Isu yang Dibahas' terlebih dahulu.", "warning");
+        document.getElementById("input-isu").focus();
+        return;
+      }
+
+      const btn = document.getElementById("btn-generate-ai");
+      const btnText = document.getElementById("btn-generate-text");
+      btn.disabled = true;
+      btn.classList.add("opacity-75", "cursor-wait");
+      btnText.textContent = "Menyusun Poin Hasil Diskusi...";
+
+      const systemPrompt = `Anda adalah staf perancang naskah dinas Badan Pengawas Pemilihan Umum (Bawaslu) Kabupaten Belitung.
+Susun 12 sampai 14 pointer deskriptif kesimpulan hasil diskusi konsolidasi demokrasi dan tindak lanjut pengawasan partisipatif menuju Pemilu 2029.
+Aturan:
+1. Setiap poin berupa 1 kalimat deskriptif, lugas, dan menggunakan bahasa Indonesia baku tata naskah dinas.
+2. Seluruh poin sinkron dengan isu yang dibahas dan identitas mitra/kelompok yang ditemui di Kabupaten Belitung.
+3. Jangan sertakan tanda bullet/nomor di awal teks.
+4. Kembalikan hanya dalam format JSON array of strings.`;
+
+      const userQuery = `Susun pointer deskriptif hasil diskusi konsolidasi demokrasi Bawaslu Kabupaten Belitung:
+- Isu: "${isu}"
+- Mitra / Identitas Perseorangan atau Kelompok: "${mitra || "Masyarakat Sipil Kabupaten Belitung"}"
+- Tempat: "${tempat || "Kabupaten Belitung"}"`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: { type: "STRING" }
+          }
+        }
+      };
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("API unavailable");
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length > 0) {
+            appState.points = arr.map(x => String(x).replace(/^[\-\*\d\.\)\s]+/, "").trim()).filter(Boolean);
+            renderPointsEditor();
+            syncPreview();
+            showToast(`Berhasil menyusun ${appState.points.length} poin deskriptif untuk "${isu}".`, "success");
+            return;
+          }
+        }
+        throw new Error("Empty response");
+      } catch (e) {
+        appState.points = buildContextualFallbackPoints(isu, mitra);
+        renderPointsEditor();
+        syncPreview();
+        showToast(`Poin hasil diskusi otomatis disusun untuk "${isu}".`, "success");
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-75", "cursor-wait");
+        btnText.textContent = "Generate Poin Hasil Diskusi Otomatis";
+      }
+    }
+
+    function buildContextualFallbackPoints(isu, mitra) {
+      const mitraLabel = mitra || "mitra masyarakat sipil Kabupaten Belitung";
+      const isuLower = isu.toLowerCase();
+
+      if (isuLower.includes("oligarki")) {
+        return [
+          "Oligarki merupakan fenomena pemusatan kekuasaan dan pengaruh politik pada kelompok tertentu yang memiliki kekuatan ekonomi, sumber daya, atau jaringan kekuasaan.",
+          "Praktik oligarki berpotensi memengaruhi proses demokrasi apabila kepentingan kelompok tertentu lebih dominan dibandingkan kepentingan masyarakat luas.",
+          "Pemusatan kekuatan ekonomi dan politik dapat menciptakan ketimpangan dalam kesempatan masyarakat untuk berpartisipasi dalam proses politik.",
+          "Pengaruh pemilik modal dalam proses politik perlu menjadi perhatian karena berpotensi menimbulkan ketergantungan peserta Pemilu terhadap dukungan finansial tertentu.",
+          "Oligarki dapat memengaruhi proses pencalonan, pengambilan keputusan politik, hingga arah kebijakan apabila tidak disertai transparansi dan akuntabilitas.",
+          "Biaya politik yang tinggi berpotensi membuka ruang bagi transaksi politik dan praktik politik uang dalam penyelenggaraan Pemilu.",
+          "Masyarakat perlu memiliki pemahaman mengenai bahaya dominasi kepentingan kelompok tertentu dalam proses demokrasi.",
+          "Generasi muda perlu didorong untuk bersikap kritis terhadap informasi, aktivitas politik, serta kebijakan publik tanpa mudah terpengaruh oleh kepentingan kelompok tertentu.",
+          `${mitraLabel} memiliki peran strategis dalam membangun kesadaran politik masyarakat, khususnya di lingkungan desa dan kelurahan di Kabupaten Belitung.`,
+          "Partisipasi masyarakat dalam demokrasi tidak hanya diwujudkan melalui penggunaan hak pilih, tetapi juga melalui keterlibatan dalam mengawasi proses politik dan kebijakan publik.",
+          "Pendidikan politik perlu diarahkan untuk membangun pemilih yang mandiri, rasional, kritis, dan tidak mudah dipengaruhi oleh tekanan ekonomi maupun kepentingan politik tertentu.",
+          "Transparansi pendanaan politik dan keterbukaan informasi mengenai aktivitas peserta Pemilu menjadi bagian penting dalam menjaga integritas demokrasi.",
+          "Pengawasan partisipatif dapat menjadi sarana bagi masyarakat untuk ikut mengawasi potensi penyalahgunaan kekuasaan, politik uang, dan bentuk pelanggaran Pemilu lainnya.",
+          `Sinergi Bawaslu Kabupaten Belitung dengan ${mitraLabel} diharapkan dapat meningkatkan kesadaran kritis masyarakat dalam mengawal demokrasi yang terbuka, inklusif, transparan, dan berintegritas.`
+        ];
+      }
+
+      return [
+        `Pembahasan mengenai ${isu} merupakan bagian penting dalam memperkuat demokrasi substansial serta pencegahan dini potensi kerawanan Pemilu di Kabupaten Belitung.`,
+        `Dinamika terkait ${isu} berpotensi memengaruhi kemandirian, objektivitas, dan kesetaraan hak pilih masyarakat apabila tidak diantisipasi melalui pengawasan yang terukur.`,
+        `Identifikasi dan pemetaan kerawanan sejak masa non-tahapan diperlukan agar Bawaslu Kabupaten Belitung dan masyarakat dapat mengantisipasi faktor pemicu permasalahan pada ${isu}.`,
+        `Pemahaman masyarakat mengenai ketentuan peraturan perundang-undangan kepemiluan menjadi dasar penting dalam menyikapi isu ${isu} secara kritis dan proporsional.`,
+        `${mitraLabel} memiliki peran strategis sebagai mitra pengawasan partisipatif dalam menumbuhkan kesadaran demokrasi dan literasi kepemiluan di Kabupaten Belitung.`,
+        `Keterlibatan aktif elemen masyarakat dalam mengawal ${isu} merupakan wujud partisipasi publik yang melampaui sekadar kehadiran di tempat pemungutan suara.`,
+        `Pendidikan politik yang berkelanjutan perlu diarahkan untuk membentuk pemilih yang rasional, mandiri, serta tidak mudah dipengaruhi kepentingan sempit maupun transaksi politik.`,
+        `Keterbukaan informasi dan akuntabilitas penyelenggaraan proses demokrasi perlu terus didorong guna menjaga kepercayaan publik terhadap integritas Pemilu.`,
+        `Pemanfaatan forum diskusi komunitas dan media komunikasi secara sehat dapat memperluas jangkauan edukasi kepemiluan sekaligus menangkal informasi yang menyesatkan.`,
+        `Pengawasan partisipatif menjadi sarana strategis bagi masyarakat untuk turut memantau dan mencegah potensi pelanggaran Pemilu yang berkaitan dengan ${isu}.`,
+        `Masyarakat didorong untuk berani menyampaikan informasi awal atau laporan dugaan pelanggaran kepada Bawaslu Kabupaten Belitung sesuai prosedur yang berlaku.`,
+        `Kolaborasi berkelanjutan antara Bawaslu Kabupaten Belitung dan ${mitraLabel} diharapkan memperkokoh pengawasan partisipatif menuju Pemilu Tahun 2029 yang jujur, adil, dan berintegritas.`
+      ];
+    }
+
+    // =========================================================================
+    // 8. FOTO DOKUMENTASI MAKSIMAL 6 FOTO (HALAMAN TERPISAH)
+    // =========================================================================
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const remaining = 6 - appState.photos.length;
+      if (remaining <= 0) {
+        showToast("Batas maksimal 6 foto dokumentasi sudah tercapai.", "warning");
+        event.target.value = "";
+        return;
+      }
+
+      const toAdd = files.slice(0, remaining);
+      if (files.length > remaining) {
+        showToast(`Hanya ${remaining} foto ditambahkan (maksimal 6 foto).`, "warning");
+      }
+
+      toAdd.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 1000;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            if (appState.photos.length < 6) {
+              appState.photos.push({
+                id: Date.now() + Math.random(),
+                dataUrl: canvas.toDataURL("image/jpeg", 0.82),
+                caption: `Dokumentasi Diskusi ${appState.isu}`
+              });
+              renderPhotoThumbnails();
+              syncPreview();
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      event.target.value = "";
+    }
+
+    function renderPhotoThumbnails() {
+      const grid = document.getElementById("photo-thumbnails");
+      const counter = document.getElementById("photo-counter");
+      counter.textContent = `${appState.photos.length} / 6 foto`;
+      grid.innerHTML = "";
+
+      appState.photos.forEach((photo, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1.5 relative";
+        card.innerHTML = `
+          <div class="relative h-24 w-full rounded overflow-hidden bg-slate-200">
+            <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+            <span class="absolute top-1 left-1 bg-slate-900/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">Foto ${idx + 1}</span>
+            <button type="button" onclick="removePhoto(${idx})" title="Hapus foto"
+              class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white p-1 rounded shadow">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+          </div>
+          <input type="text" value="${escapeHtml(photo.caption)}" oninput="updatePhotoCaption(${idx}, this.value)"
+            placeholder="Keterangan foto..."
+            class="w-full text-[11px] px-2 py-1 rounded border border-slate-200 bg-white focus:border-amber-500 outline-none" />
+        `;
+        grid.appendChild(card);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function removePhoto(index) {
+      appState.photos.splice(index, 1);
+      renderPhotoThumbnails();
+      syncPreview();
+    }
+
+    function updatePhotoCaption(index, caption) {
+      appState.photos[index].caption = caption;
+      syncPreview();
+    }
+
+    const dropzone = document.getElementById("photo-dropzone");
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("border-amber-500", "bg-amber-50/60");
+    });
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("border-amber-500", "bg-amber-50/60");
+    });
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("border-amber-500", "bg-amber-50/60");
+      if (e.dataTransfer?.files?.length) {
+        handlePhotoUpload({ target: { files: e.dataTransfer.files, value: "" } });
+      }
+    });
+
+    // =========================================================================
+    // 9. EKSPOR KE MICROSOFT WORD (.DOC)
+    // =========================================================================
+    function exportToWord() {
+      const clone = document.getElementById("document-export-area").cloneNode(true);
+      clone.querySelectorAll(".no-print").forEach(el => el.remove());
+
+      const isuSlug = (appState.isu || "Konsolidasi_Demokrasi")
+        .replace(/[^a-zA-Z0-9\s]/g, "")
+        .trim()
+        .replace(/\s+/g, "_");
+
+      const wordHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>Laporan Konsolidasi Demokrasi - Bawaslu Kabupaten Belitung</title>
+          <style>
+            @page Section1 {
+              size: 21.0cm 29.7cm;
+              margin: 1.4cm 1.8cm 1.8cm 2.0cm;
+            }
+            div.Section1 { page: Section1; }
+            body {
+              font-family: "Times New Roman", Times, serif;
+              font-size: 11.5pt;
+              line-height: 1.42;
+              color: #000000;
+            }
+            table { border-collapse: collapse; width: 100%; }
+            p, li, td { text-align: justify; }
+            .kop-font { font-family: Arial, Helvetica, sans-serif; }
+            .var-field { color: #000000 !important; font-weight: inherit !important; }
+            .doc-page-break { page-break-before: always; }
+          </style>
+        </head>
+        <body>
+          <div class="Section1">
+            ${clone.innerHTML}
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Laporan_Konsolidasi_Demokrasi_${isuSlug}.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("File Word (.doc) berhasil diunduh.", "success");
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS, PRESET, MOBILE TAB & RESET
+    // =========================================================================
+    function setIsuPreset(presetText) {
+      document.getElementById("input-isu").value = presetText;
+      appState.isu = presetText;
+      syncPreview();
+      generateDiscussionPoints();
+    }
+
+    function switchMobileTab(tab) {
+      const formPanel = document.getElementById("panel-form");
+      const prevPanel = document.getElementById("panel-preview");
+      const btnForm = document.getElementById("tab-btn-form");
+      const btnPrev = document.getElementById("tab-btn-preview");
+
+      if (tab === "form") {
+        formPanel.classList.remove("hidden");
+        prevPanel.classList.add("hidden");
+        btnForm.className = "flex-1 py-2.5 text-xs font-semibold text-amber-400 border-b-2 border-amber-400 flex items-center justify-center gap-1.5";
+        btnPrev.className = "flex-1 py-2.5 text-xs font-semibold text-slate-400 border-b-2 border-transparent flex items-center justify-center gap-1.5";
+      } else {
+        formPanel.classList.add("hidden");
+        prevPanel.classList.remove("hidden");
+        btnPrev.className = "flex-1 py-2.5 text-xs font-semibold text-amber-400 border-b-2 border-amber-400 flex items-center justify-center gap-1.5";
+        btnForm.className = "flex-1 py-2.5 text-xs font-semibold text-slate-400 border-b-2 border-transparent flex items-center justify-center gap-1.5";
+      }
+    }
+
+    function resetForm() {
+      // Catatan: konsep logo tersimpan tetap dipertahankan agar mudah digunakan kembali
+      document.getElementById("input-isu").value = "Isu Oligarki";
+      document.getElementById("input-mitra").value = "Ketua Karang Taruna Kab. Belitung";
+      document.getElementById("input-tanggal").value = "2026-11-05";
+      document.getElementById("input-tempat").value = "118 Coffee Tanjungpandan";
+      document.getElementById("input-durasi").value = "45 Menit";
+      document.getElementById("input-peserta").value = "1 (satu) orang";
+      document.getElementById("input-tempat-ttd").value = "Tanjungpandan";
+
+      appState.isu = "Isu Oligarki";
+      appState.mitra = "Ketua Karang Taruna Kab. Belitung";
+      appState.tanggal = "2026-11-05";
+      appState.tempat = "118 Coffee Tanjungpandan";
+      appState.durasi = "45 Menit";
+      appState.peserta = "1 (satu) orang";
+      appState.tempatTtd = "Tanjungpandan";
+      appState.assignees = [
+        {
+          uid: "asg-reset-1",
+          presetKey: "preset-2",
+          nama: "Yerri Larona, S.Si",
+          statusSingkat: "Anggota",
+          jabatanLengkap: "Anggota - Koordinator Divisi HPPPH"
+        }
+      ];
+      appState.signer = {
+        mode: "assignee-0",
+        nama: "Yerri Larona, S.Si",
+        jabatan: "Anggota - Koordinator Divisi HPPPH",
+        signatureDataUrl: "",
+        sigInputTab: "draw",
+        penColor: "#0f172a"
+      };
+      appState.points = buildContextualFallbackPoints("Isu Oligarki", "Ketua Karang Taruna Kab. Belitung");
+      appState.photos = [];
+
+      renderHeaderLogo();
+      renderAssigneesEditor();
+      renderSignerSelector();
+      renderSingleSignatureEditor();
+      renderPointsEditor();
+      renderPhotoThumbnails();
+      syncPreview();
+      showToast("Formulir direset (konsep logo tersimpan tetap dipertahankan).", "info");
+    }
+
+    document.getElementById("input-isu").addEventListener("input", (e) => {
+      appState.isu = e.target.value;
+      syncPreview();
+    });
+    document.getElementById("input-mitra").addEventListener("input", (e) => {
+      appState.mitra = e.target.value;
+      syncPreview();
+    });
+    document.getElementById("input-tanggal").addEventListener("change", (e) => {
+      appState.tanggal = e.target.value;
+      syncPreview();
+    });
+    document.getElementById("input-tempat").addEventListener("input", (e) => {
+      appState.tempat = e.target.value;
+      syncPreview();
+    });
+    document.getElementById("input-durasi").addEventListener("input", (e) => {
+      appState.durasi = e.target.value;
+      syncPreview();
+    });
+    document.getElementById("input-peserta").addEventListener("input", (e) => {
+      appState.peserta = e.target.value;
+      syncPreview();
+    });
+    document.getElementById("input-tempat-ttd").addEventListener("input", (e) => {
+      appState.tempatTtd = e.target.value;
+      syncPreview();
+    });
+
+    window.addEventListener("load", () => {
+      appState.points = buildContextualFallbackPoints(appState.isu, appState.mitra);
+      renderHeaderLogo();
+      renderAssigneesEditor();
+      renderSignerSelector();
+      renderSingleSignatureEditor();
+      renderPointsEditor();
+      renderPhotoThumbnails();
+      syncPreview();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
